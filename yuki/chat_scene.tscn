@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bt3dpnuyv76ui"]
+
+[ext_resource type="Script" uid="uid://bsweooobj875y" path="res://chat_scene.gd" id="1_d20qq"]
+[ext_resource type="Theme" uid="uid://b7tqh3nebwmuo" path="res://yuki_theme.tres" id="2_vb36u"]
+[ext_resource type="Script" uid="uid://d7407nlap201" path="res://scripts/ai_manager.gd" id="3_0agt1"]
+
+[node name="ChatScene" type="Node2D" unique_id=1008526446]
+script = ExtResource("1_d20qq")
+
+[node name="UIContainer" type="Control" parent="." unique_id=1913482473]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+theme = ExtResource("2_vb36u")
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="UIContainer" unique_id=898262771]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="MessageScroll" type="ScrollContainer" parent="UIContainer/Panel" unique_id=719398782]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MessageList" type="VBoxContainer" parent="UIContainer/Panel/MessageScroll" unique_id=435854552]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+
+[node name="InputArea" type="HBoxContainer" parent="UIContainer/Panel" unique_id=1801135972]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 584.0
+offset_right = 1144.0
+offset_bottom = 646.0
+
+[node name="MessageInput" type="LineEdit" parent="UIContainer/Panel/InputArea" unique_id=1210888466]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "输入消息..."
+
+[node name="SendButton" type="Button" parent="UIContainer/Panel/InputArea" unique_id=2099594960]
+layout_mode = 2
+text = "发送"
+
+[node name="AIManager" type="Node" parent="." unique_id=2088082405]
+script = ExtResource("3_0agt1")
+
+[node name="HTTPRequest" type="HTTPRequest" parent="AIManager" unique_id=1953085349]
+
+[node name="SummaryHTTP" type="HTTPRequest" parent="AIManager" unique_id=1273587979]

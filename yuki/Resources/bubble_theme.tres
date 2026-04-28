@@ -1,0 +1,24 @@
+[gd_resource type="Theme" format=3 uid="uid://k8dwl1i7btmw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c20uj"]
+bg_color = Color(0.77547264, 0.51539594, 0.57234794, 1)
+border_width_left = 12
+border_width_top = 8
+border_width_right = 12
+border_width_bottom = 8
+border_color = Color(0, 0.9372549, 0.7176471, 0.39607844)
+border_blend = true
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+expand_margin_left = 12.0
+expand_margin_top = 8.0
+expand_margin_right = 12.0
+expand_margin_bottom = 8.0
+
+[resource]
+Label/colors/font_color = Color(0.637737, 0.72320783, 0.12749508, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/fonts/font = null
+Panel/styles/panel = SubResource("StyleBoxFlat_c20uj")
