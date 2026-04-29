@@ -1,0 +1,20 @@
+[gd_resource type="Theme" format=3 uid="uid://k8dwl1i7btmw"]
+
+[sub_resource type="StyleBoxFlat" id="BubbleYuki"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.88, 0.9, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0, 0, 0.08)
+shadow_size = 3
+shadow_offset = Vector2(0, 1)
+
+[resource]
+Label/colors/font_color = Color(0.2, 0.2, 0.2, 1)
+Label/fonts/font = null
+PanelContainer/styles/panel = SubResource("BubbleYuki")

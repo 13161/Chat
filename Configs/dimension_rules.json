@@ -1,0 +1,281 @@
+{
+  "format_version": "1.0",
+  "description": "关系维度事件映射规则。range_condition 为空则无条件匹配。区间检查优先使用第一条满足条件的规则。",
+  "rules": [
+	{
+	  "id": "trust_betrayal_low",
+	  "pattern": ["背叛", "出卖", "欺骗"],
+	  "match_mode": "any",
+	  "range_condition": {"trust": "<=30"},
+	  "effects": {"trust": -15, "certainty": -6},
+	  "reason": "又一次的背叛，你已经不再相信任何解释"
+	},
+	{
+	  "id": "trust_betrayal_mid",
+	  "pattern": ["背叛", "出卖", "欺骗"],
+	  "match_mode": "any",
+	  "range_condition": {"trust": "31-70"},
+	  "effects": {"trust": -8, "certainty": -4},
+	  "reason": "你辜负了Yuki的信任"
+	},
+	{
+	  "id": "trust_betrayal_high",
+	  "pattern": ["背叛", "出卖", "欺骗"],
+	  "match_mode": "any",
+	  "effects": {"trust": -4, "certainty": -2},
+	  "reason": "信任很深，这次动摇还不算致命"
+	},
+	{
+	  "id": "trust_keep_promise_low",
+	  "pattern": ["兑现", "承诺", "答应"],
+	  "match_mode": "all",
+	  "range_condition": {"trust": "<=30"},
+	  "effects": {"trust": 8, "certainty": 3},
+	  "reason": "原来哥哥还是可靠的，内心重新燃起希望"
+	},
+	{
+	  "id": "trust_keep_promise_mid",
+	  "pattern": ["兑现", "承诺", "答应"],
+	  "match_mode": "all",
+	  "range_condition": {"trust": "31-70"},
+	  "effects": {"trust": 4, "certainty": 2},
+	  "reason": "哥哥说到做到，慢慢重建信赖"
+	},
+	{
+	  "id": "trust_keep_promise_high",
+	  "pattern": ["兑现", "承诺", "答应"],
+	  "match_mode": "all",
+	  "effects": {"trust": 2, "certainty": 1},
+	  "reason": "一如既往的可靠"
+	},
+	{
+	  "id": "trust_avoidance_low",
+	  "pattern": ["回避", "不回答", "转移话题"],
+	  "match_mode": "any",
+	  "range_condition": {"trust": "<=40"},
+	  "effects": {"certainty": -6, "trust": -3},
+	  "reason": "在你已经不太信任的时候，回避让你更不安"
+	},
+	{
+	  "id": "trust_avoidance_high",
+	  "pattern": ["回避", "不回答", "转移话题"],
+	  "match_mode": "any",
+	  "effects": {"certainty": -2, "trust": -1},
+	  "reason": "你回避了Yuki直接的问题"
+	},
+	{
+	  "id": "trust_secret_sharing_low",
+	  "pattern": ["秘密", "告诉", "分享"],
+	  "match_mode": "any",
+	  "range_condition": {"trust": "<=40"},
+	  "effects": {"trust": 6},
+	  "reason": "分享秘密在脆弱时显得格外珍贵"
+	},
+	{
+	  "id": "trust_secret_sharing_high",
+	  "pattern": ["秘密", "告诉", "分享"],
+	  "match_mode": "any",
+	  "effects": {"trust": 3},
+	  "reason": "你分享了秘密"
+	},
+
+	{
+	  "id": "affection_vulnerability_low",
+	  "pattern": ["脆弱", "难过", "伤心", "累了", "哭泣"],
+	  "match_mode": "any",
+	  "range_condition": {"affection": "<=40"},
+	  "effects": {"affection": 5, "trust": 3},
+	  "reason": "在你并不亲近时展现脆弱，反而让心靠近"
+	},
+	{
+	  "id": "affection_vulnerability_high",
+	  "pattern": ["脆弱", "难过", "伤心", "累了", "哭泣"],
+	  "match_mode": "any",
+	  "effects": {"affection": 2, "trust": 1},
+	  "reason": "你展现了脆弱的一面"
+	},
+	{
+	  "id": "affection_comfort_low",
+	  "pattern": ["安慰", "拥抱", "别怕", "我在"],
+	  "match_mode": "any",
+	  "range_condition": {"affection": "<=40"},
+	  "effects": {"affection": 4, "certainty": 2},
+	  "reason": "在疏远时的安慰像一束光"
+	},
+	{
+	  "id": "affection_comfort_high",
+	  "pattern": ["安慰", "拥抱", "别怕", "我在"],
+	  "match_mode": "any",
+	  "effects": {"affection": 1, "certainty": 1},
+	  "reason": "Yuki成功安慰了你"
+	},
+	{
+	  "id": "affection_neglect_low",
+	  "pattern": ["冷落", "不理", "忙", "没空"],
+	  "match_mode": "any",
+	  "range_condition": {"affection": ">=60"},
+	  "effects": {"affection": -5, "certainty": -3},
+	  "reason": "在亲近时被冷落，会感觉格外刺痛"
+	},
+	{
+	  "id": "affection_neglect_high",
+	  "pattern": ["冷落", "不理", "忙", "没空"],
+	  "match_mode": "any",
+	  "effects": {"affection": -2, "certainty": -1},
+	  "reason": "你冷落了Yuki"
+	},
+	{
+	  "id": "affection_miss_low",
+	  "pattern": ["想念", "想你", "好久不见"],
+	  "match_mode": "any",
+	  "range_condition": {"affection": ">=60"},
+	  "effects": {"affection": 3, "certainty": 1},
+	  "reason": "在亲近时表达想念，感情更加深厚"
+	},
+	{
+	  "id": "affection_miss_high",
+	  "pattern": ["想念", "想你", "好久不见"],
+	  "match_mode": "any",
+	  "effects": {"affection": 1, "certainty": 1},
+	  "reason": "表达了想念"
+	},
+
+	{
+	  "id": "intimacy_force_low",
+	  "pattern": ["强行", "强迫", "硬来"],
+	  "match_mode": "any",
+	  "range_condition": {"intimacy": "<=30"},
+	  "effects": {"intimacy": -8, "trust": -6},
+	  "reason": "在亲密感很低时被强迫，几乎毁灭所有信任"
+	},
+	{
+	  "id": "intimacy_force_high",
+	  "pattern": ["强行", "强迫", "硬来"],
+	  "match_mode": "any",
+	  "effects": {"intimacy": -4, "trust": -2},
+	  "reason": "被强行打破边界"
+	},
+	{
+	  "id": "intimacy_touch_accept_low",
+	  "pattern": ["牵手", "拥抱", "碰", "靠"],
+	  "match_mode": "any",
+	  "range_condition": {"intimacy": "<=40"},
+	  "effects": {"intimacy": 3, "affection": 2},
+	  "reason": "在不太亲密时愿意接触，拉近距离"
+	},
+	{
+	  "id": "intimacy_touch_accept_high",
+	  "pattern": ["牵手", "拥抱", "碰", "靠"],
+	  "match_mode": "any",
+	  "effects": {"intimacy": 1, "affection": 1},
+	  "reason": "自然温馨的身体接触"
+	},
+	{
+	  "id": "intimacy_reject_low",
+	  "pattern": ["拒绝", "别碰", "推开"],
+	  "match_mode": "any",
+	  "range_condition": {"intimacy": ">=50"},
+	  "effects": {"intimacy": -5, "certainty": -4},
+	  "reason": "在逐渐亲密时被推开，受伤更深"
+	},
+	{
+	  "id": "intimacy_reject_high",
+	  "pattern": ["拒绝", "别碰", "推开"],
+	  "match_mode": "any",
+	  "effects": {"intimacy": -2, "certainty": -2},
+	  "reason": "你拒绝了Yuki的亲近"
+	},
+
+	{
+	  "id": "jealousy_compare_low",
+	  "pattern": ["比较", "不如", "比你好"],
+	  "match_mode": "any",
+	  "range_condition": {"jealousy": ">=50"},
+	  "effects": {"jealousy": 6, "certainty": -5},
+	  "reason": "在你已经很在意的时候被比较，嫉妒燃成怒火"
+	},
+	{
+	  "id": "jealousy_compare_high",
+	  "pattern": ["比较", "不如", "比你好"],
+	  "match_mode": "any",
+	  "effects": {"jealousy": 3, "certainty": -2},
+	  "reason": "你把Yuki和别人做了比较"
+	},
+	{
+	  "id": "jealousy_third_party_low",
+	  "pattern": ["第三者", "别人", "朋友", "同学"],
+	  "match_mode": "all",
+	  "range_condition": {"jealousy": ">=40"},
+	  "effects": {"jealousy": 4},
+	  "reason": "在意阶段提到别人，占有欲立刻飙升"
+	},
+	{
+	  "id": "jealousy_third_party_high",
+	  "pattern": ["第三者", "别人", "朋友", "同学"],
+	  "match_mode": "all",
+	  "effects": {"jealousy": 2},
+	  "reason": "你提到了别人并表现出兴趣"
+	},
+	{
+	  "id": "jealousy_preference_low",
+	  "pattern": ["偏爱", "最喜欢", "唯一"],
+	  "match_mode": "any",
+	  "range_condition": {"jealousy": ">=50"},
+	  "effects": {"certainty": 6, "jealousy": -3},
+	  "reason": "在你嫉妒时被坚定选择，带来巨大安心"
+	},
+	{
+	  "id": "jealousy_preference_high",
+	  "pattern": ["偏爱", "最喜欢", "唯一"],
+	  "match_mode": "any",
+	  "effects": {"certainty": 3, "jealousy": -1},
+	  "reason": "你明确表达了Yuki的偏爱"
+	},
+
+	{
+	  "id": "certainty_need_you_low",
+	  "pattern": ["需要你", "离不开", "重要", "有你真好"],
+	  "match_mode": "any",
+	  "range_condition": {"certainty": "<=30"},
+	  "effects": {"certainty": 7},
+	  "reason": "在自我怀疑时听到需要，如获重生"
+	},
+	{
+	  "id": "certainty_need_you_high",
+	  "pattern": ["需要你", "离不开", "重要", "有你真好"],
+	  "match_mode": "any",
+	  "effects": {"certainty": 3},
+	  "reason": "你明确表示需要Yuki"
+	},
+	{
+	  "id": "certainty_abandon_low",
+	  "pattern": ["抛弃", "离开", "分手"],
+	  "match_mode": "any",
+	  "range_condition": {"certainty": ">=50"},
+	  "effects": {"certainty": -12, "affection": -8, "trust": -6},
+	  "reason": "在你确信爱的时候说抛弃，整个世界都塌了"
+	},
+	{
+	  "id": "certainty_abandon_high",
+	  "pattern": ["抛弃", "离开", "分手"],
+	  "match_mode": "any",
+	  "effects": {"certainty": -5, "affection": -3},
+	  "reason": "离开的威胁让你动摇"
+	},
+	{
+	  "id": "certainty_reassure_low",
+	  "pattern": ["承诺", "约定", "保证"],
+	  "match_mode": "any",
+	  "range_condition": {"certainty": "<=40"},
+	  "effects": {"certainty": 5, "trust": 2},
+	  "reason": "给你一个不确定的心一个承诺"
+	},
+	{
+	  "id": "certainty_reassure_high",
+	  "pattern": ["承诺", "约定", "保证"],
+	  "match_mode": "any",
+	  "effects": {"certainty": 1, "trust": 1},
+	  "reason": "延续的承诺让心安"
+	}
+  ]
+}

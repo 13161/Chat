@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://ckej4ad5tegk2"]
+
+[node name="PageTemplate" type="PanelContainer" unique_id=994117330]
+offset_right = 657.0
+offset_bottom = 387.0
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=994117331]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="VBox" unique_id=342144737]
+layout_mode = 2
+text = "����"
+horizontal_alignment = 1
+
+[node name="ContentScroll" type="ScrollContainer" parent="VBox" unique_id=558948137]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ContentVBox" type="VBoxContainer" parent="VBox/ContentScroll" unique_id=1259713320]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimeLabel" type="Label" parent="VBox" unique_id=1008286686]
+layout_mode = 2
+text = "ʱ��"
+horizontal_alignment = 1
+vertical_alignment = 1

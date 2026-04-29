@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://42xeu7bvasnb"]
+
+[ext_resource type="Theme" uid="uid://b7tqh3nebwmuo" path="res://yuki_theme.tres" id="1_qw3er"]
+[ext_resource type="Script" uid="uid://4n04y3a10ug5" path="res://scripts/storybook_ui.gd" id="2_t5yu6"]
+
+[node name="StorybookUI" type="Control" unique_id=1781796099]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_qw3er")
+script = ExtResource("2_t5yu6")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1231864608]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+
+[node name="Panel" type="Panel" parent="." unique_id=113130313]
+custom_minimum_size = Vector2(600, 500)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1611745838]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleBar" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=1964427686]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="Panel/VBoxContainer/TitleBar" unique_id=916295005]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "📖 我们的故事"
+
+[node name="CloseButton" type="Button" parent="Panel/VBoxContainer/TitleBar" unique_id=1403402783]
+layout_mode = 2
+text = "✕"
+
+[node name="SortButton" type="Button" parent="Panel/VBoxContainer" unique_id=895572090]
+layout_mode = 2
+text = "↑ 最早在前"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/VBoxContainer" unique_id=922683600]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CardContainer" type="VBoxContainer" parent="Panel/VBoxContainer/ScrollContainer" unique_id=2035440467]
+layout_mode = 2
+size_flags_horizontal = 3

@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://ddpwyj8qk5ygg"]
+
+[node name="StorybookUi" type="Control" unique_id=830580787]
+layout_mode = 3
+anchors_preset = 0
