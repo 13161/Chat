@@ -30,7 +30,9 @@
   },
 
   "visual": {
-	"气泡颜色": "#FFB6C1"
+	"气泡颜色": "#FFB6C1",
+	"portrait": "res://character/1.png",
+	"background_image": "res://ui_image/background.jpg"
   },
 	"story_time_config": {
 	  "start_month": 3,

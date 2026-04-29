@@ -109,6 +109,26 @@ func is_evolution_disabled() -> bool:
 			return init.get("_disable_evolution", false)
 	return false
 
+# 获取立绘路径
+func get_portrait_path() -> String:
+	if is_loaded and profile_data.has("visual"):
+		var visual = profile_data["visual"]
+		if visual is Dictionary and visual.has("portrait") and not visual["portrait"].is_empty():
+			var path = visual["portrait"]
+			if FileAccess.file_exists(path):
+				return path
+	return ""  # 空字符串表示使用默认立绘
+
+# 获取背景图路径
+func get_background_path() -> String:
+	if is_loaded and profile_data.has("visual"):
+		var visual = profile_data["visual"]
+		if visual is Dictionary and visual.has("background_image") and not visual["background_image"].is_empty():
+			var path = visual["background_image"]
+			if FileAccess.file_exists(path):
+				return path
+	return ""  # 空字符串表示使用纯色背景
+
 # 获取故事时间配置
 func get_story_time_config() -> Dictionary:
 	if is_loaded and profile_data.has("story_time_config"):

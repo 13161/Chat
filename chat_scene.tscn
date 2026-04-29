@@ -1,91 +1,143 @@
 [gd_scene format=3 uid="uid://bt3dpnuyv76ui"]
 
 [ext_resource type="Script" uid="uid://bsweooobj875y" path="res://chat_scene.gd" id="1_d20qq"]
-[ext_resource type="Theme" uid="uid://b7tqh3nebwmuo" path="res://yuki_theme.tres" id="2_vb36u"]
 [ext_resource type="Script" uid="uid://d7407nlap201" path="res://scripts/ai_manager.gd" id="3_0agt1"]
 [ext_resource type="PackedScene" uid="uid://42xeu7bvasnb" path="res://storybook_ui.tscn" id="4_vxmfv"]
+[ext_resource type="Texture2D" uid="uid://b7b5rwssml1hy" path="res://ui_image/background.jpg" id="5_bg"]
 
-[node name="ChatScene" type="Node2D" unique_id=1008526446]
-position = Vector2(577, 326)
-script = ExtResource("1_d20qq")
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialogue"]
+content_margin_left = 20.0
+content_margin_top = 15.0
+content_margin_right = 20.0
+content_margin_bottom = 15.0
+bg_color = Color(0, 0, 0, 0.6)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
 
-[node name="UIContainer" type="Control" parent="." unique_id=1913482473]
+[node name="ChatScene" type="Control" unique_id=261550703]
 layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -576.0
-offset_top = -324.0
-offset_right = 576.0
-offset_bottom = 324.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_vb36u")
+script = ExtResource("1_d20qq")
 metadata/_edit_use_anchors_ = true
 
-[node name="Panel" type="Panel" parent="UIContainer" unique_id=898262771]
+[node name="Background" type="TextureRect" parent="." unique_id=1202347731]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("5_bg")
+expand_mode = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="MessageScroll" type="ScrollContainer" parent="UIContainer/Panel" unique_id=719398782]
+[node name="CharacterArea" type="Control" parent="." unique_id=1694464825]
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -600.0
+offset_right = 400.0
+grow_horizontal = 2
+grow_vertical = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="CharacterSprite" type="TextureRect" parent="CharacterArea" unique_id=1850749]
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 0.85
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
 
-[node name="MessageList" type="VBoxContainer" parent="UIContainer/Panel/MessageScroll" unique_id=435854552]
-clip_contents = true
+[node name="ResizeHandle" type="Control" parent="." unique_id=1175066912]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -228.0
+offset_bottom = -220.0
+grow_horizontal = 2
+grow_vertical = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="DialoguePanel" type="PanelContainer" parent="." unique_id=575766925]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -220.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialogue")
+metadata/_edit_use_anchors_ = true
+
+[node name="VBox" type="VBoxContainer" parent="DialoguePanel" unique_id=1419069023]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="InputArea" type="HBoxContainer" parent="UIContainer/Panel" unique_id=1801135972]
-layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.85
-anchor_right = 1.0
-anchor_bottom = 0.85
-offset_top = 8.0
-offset_bottom = 70.0
-grow_horizontal = 2
-grow_vertical = 0
+[node name="MessageScroll" type="ScrollContainer" parent="DialoguePanel/VBox" unique_id=280863406]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
 
-[node name="MessageInput" type="LineEdit" parent="UIContainer/Panel/InputArea" unique_id=1210888466]
+[node name="MessageList" type="VBoxContainer" parent="DialoguePanel/VBox/MessageScroll" unique_id=19947246]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+
+[node name="InputArea" type="HBoxContainer" parent="DialoguePanel/VBox" unique_id=1910958724]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MessageInput" type="LineEdit" parent="DialoguePanel/VBox/InputArea" unique_id=1727768967]
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "输入消息..."
 
-[node name="SendButton" type="Button" parent="UIContainer/Panel/InputArea" unique_id=2099594960]
+[node name="StorybookButton" type="Button" parent="DialoguePanel/VBox/InputArea" unique_id=1903042208]
+layout_mode = 2
+text = "📖"
+
+[node name="SendButton" type="Button" parent="DialoguePanel/VBox/InputArea" unique_id=1847097643]
 layout_mode = 2
 text = "发送"
 
-[node name="EndSessionButton" type="Button" parent="UIContainer/Panel/InputArea" unique_id=837448064]
+[node name="EndSessionButton" type="Button" parent="DialoguePanel/VBox/InputArea" unique_id=1903698989]
 layout_mode = 2
 text = "结束"
 
-[node name="AIManager" type="Node" parent="." unique_id=2088082405]
+[node name="AIManager" type="Node" parent="." unique_id=925727438]
 script = ExtResource("3_0agt1")
 
-[node name="HTTPRequest" type="HTTPRequest" parent="AIManager" unique_id=1953085349]
+[node name="HTTPRequest" type="HTTPRequest" parent="AIManager" unique_id=974239963]
 
-[node name="SummaryHTTP" type="HTTPRequest" parent="AIManager" unique_id=1273587979]
+[node name="SummaryHTTP" type="HTTPRequest" parent="AIManager" unique_id=2140918690]
 
-[node name="StorybookUI" parent="." unique_id=1781796099 instance=ExtResource("4_vxmfv")]
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = -18.0
-offset_top = -37.0
-offset_right = -18.0
-offset_bottom = -37.0
-grow_horizontal = 1
-grow_vertical = 1
+[node name="StorybookUI" parent="." unique_id=160982556 instance=ExtResource("4_vxmfv")]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -250.0
+offset_right = 300.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true

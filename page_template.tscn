@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://ckej4ad5tegk2"]
 
 [node name="PageTemplate" type="PanelContainer" unique_id=994117330]
-offset_right = 657.0
-offset_bottom = 387.0
+offset_right = 64.0
+offset_bottom = 54.0
 size_flags_horizontal = 3
 
 [node name="VBox" type="VBoxContainer" parent="." unique_id=994117331]
