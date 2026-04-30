@@ -5,7 +5,8 @@ extends Node
 # ============================================================================
 # API 配置
 # ============================================================================
-const API_KEY = "sk-f476b779e3974d50b2cecd1185e6337e"
+# 密钥从 api_key.txt 读取，不硬编码（导出安全）
+var API_KEY: String = ""
 const API_URL = "https://api.deepseek.com/v1/chat/completions"
 const MODEL_NAME = "deepseek-chat"
 
@@ -24,6 +25,22 @@ var CORE_SYSTEM_PROMPT: String = ""
 const MEMORY_LABEL = "{MEMORY_INJECTION}"
 
 func _ready():
+	# 优先从 res://api_key.txt 读取密钥
+	var file = FileAccess.open("res://api_key.txt", FileAccess.READ)
+	if file != null:
+		API_KEY = file.get_as_text().strip_edges()
+		file.close()
+
+	# 如果 res:// 下没有，尝试从 user:// 目录读取
+	if API_KEY.is_empty():
+		file = FileAccess.open("user://api_key.txt", FileAccess.READ)
+		if file != null:
+			API_KEY = file.get_as_text().strip_edges()
+			file.close()
+
+	if API_KEY.is_empty():
+		push_warning("[GlobalConfig] 未找到 API 密钥！请在游戏目录下创建 api_key.txt 并写入您的 DeepSeek API 密钥。")
+
 	var loader = CharacterLoader.new()
 	if loader.load_profile():
 		CORE_SYSTEM_PROMPT = loader.build_core_prompt() + "\n\n" + MEMORY_LABEL
